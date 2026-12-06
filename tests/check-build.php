@@ -314,6 +314,7 @@ try {
     verify_fuel_index_entry($repo_root);
     verify_cakephp_index_entry($repo_root);
     verify_php_parser_index_entry($repo_root);
+    verify_module_webdriver_index_entry($repo_root);
     verify_manifest_index_references($repo_root);
 } catch (Throwable $e) {
     $failures[] = 'fatal: ' . $e->getMessage();
@@ -446,6 +447,33 @@ function verify_php_parser_index_entry(string $repo_root): void
     );
     $alias = $entry['extra']['branch-alias']['dev-master'] ?? null;
     assert_true($alias === '5.x-dev', 'nikic/php-parser branch-alias dev-master is 5.x-dev');
+}
+
+function verify_module_webdriver_index_entry(string $repo_root): void
+{
+    $path = $repo_root . '/packages.json';
+    if (!is_file($path)) {
+        throw new RuntimeException('packages.json missing for module-webdriver index check');
+    }
+
+    /** @var array{packages: array<string, array<string, array<string, mixed>>>} $data */
+    $data = json_decode((string) file_get_contents($path), true, 512, JSON_THROW_ON_ERROR);
+    $expected_sha = '45b22929877d04998d18c3b82e4be79a477c30cb';
+    $version = 'dev-remote-test-2026-10-07';
+
+    if (!isset($data['packages']['codeception/module-webdriver'][$version])) {
+        throw new RuntimeException('codeception/module-webdriver missing dev-remote-test-2026-10-07 in packages.json');
+    }
+
+    $entry = $data['packages']['codeception/module-webdriver'][$version];
+    assert_true(
+        is_array($entry['source'] ?? null) && ($entry['source']['reference'] ?? '') === $expected_sha,
+        'codeception/module-webdriver source.reference is 45b22929'
+    );
+    assert_true(
+        is_array($entry['dist'] ?? null) && ($entry['dist']['reference'] ?? '') === $expected_sha,
+        'codeception/module-webdriver dist.reference is 45b22929'
+    );
 }
 
 function verify_nyholm_psr7_index_entry(string $repo_root): void

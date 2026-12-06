@@ -3667,12 +3667,12 @@
                 "source": {
                     "type": "git",
                     "url": "https://github.com/Training-Datasmith/module-webdriver.git",
-                    "reference": "9d0590122656fe2cf722021357ee88f0ee31bd25"
+                    "reference": "45b22929877d04998d18c3b82e4be79a477c30cb"
                 },
                 "dist": {
                     "type": "zip",
-                    "url": "https://api.github.com/repos/Training-Datasmith/module-webdriver/zipball/9d0590122656fe2cf722021357ee88f0ee31bd25",
-                    "reference": "9d0590122656fe2cf722021357ee88f0ee31bd25",
+                    "url": "https://api.github.com/repos/Training-Datasmith/module-webdriver/zipball/45b22929877d04998d18c3b82e4be79a477c30cb",
+                    "reference": "45b22929877d04998d18c3b82e4be79a477c30cb",
                     "shasum": ""
                 },
                 "description": "WebDriver module for Codeception",
@@ -8972,12 +8972,12 @@
                 "source": {
                     "type": "git",
                     "url": "https://github.com/Training-Datasmith/laravel-nestedset.git",
-                    "reference": "c87b95883b856e1721171eee37de921c5d9b69c3"
+                    "reference": "8a35551b59d811e4d777a31ae95a23d40a3c7e02"
                 },
                 "dist": {
                     "type": "zip",
-                    "url": "https://api.github.com/repos/Training-Datasmith/laravel-nestedset/zipball/c87b95883b856e1721171eee37de921c5d9b69c3",
-                    "reference": "c87b95883b856e1721171eee37de921c5d9b69c3",
+                    "url": "https://api.github.com/repos/Training-Datasmith/laravel-nestedset/zipball/8a35551b59d811e4d777a31ae95a23d40a3c7e02",
+                    "reference": "8a35551b59d811e4d777a31ae95a23d40a3c7e02",
                     "shasum": ""
                 },
                 "description": "Nested Set Model for Laravel 5.7 and up",
@@ -18163,12 +18163,12 @@
                 "source": {
                     "type": "git",
                     "url": "https://github.com/Training-Datasmith/psr7-server.git",
-                    "reference": "65d80408e2a6af42a838fbc8a3a8ef51dbe65f32"
+                    "reference": "17016e9bb1c1e64d8d36a9ab02ac8b530c7cba56"
                 },
                 "dist": {
                     "type": "zip",
-                    "url": "https://api.github.com/repos/Training-Datasmith/psr7-server/zipball/65d80408e2a6af42a838fbc8a3a8ef51dbe65f32",
-                    "reference": "65d80408e2a6af42a838fbc8a3a8ef51dbe65f32",
+                    "url": "https://api.github.com/repos/Training-Datasmith/psr7-server/zipball/17016e9bb1c1e64d8d36a9ab02ac8b530c7cba56",
+                    "reference": "17016e9bb1c1e64d8d36a9ab02ac8b530c7cba56",
                     "shasum": ""
                 },
                 "description": "Helper classes to handle PSR-7 server requests",
@@ -18180,17 +18180,18 @@
                 },
                 "require-dev": {
                     "phpunit/phpunit": "^8.5.52",
+                    "psr/http-message": "dev-remote-test-2026-10-07 as 2.0.0",
                     "nyholm/psr7": "dev-remote-test-2026-11-09 as 1.8.2",
                     "nyholm/nsa": "^1.1"
                 },
                 "autoload": {
                     "psr-4": {
-                        "Nyholm\\Psr7Server\\": "src/"
+                        "Nyholm\\Psr7_Server\\": "src/"
                     }
                 },
                 "autoload-dev": {
                     "psr-4": {
-                        "Tests\\Nyholm\\Psr7Server\\": "tests/"
+                        "Tests\\Nyholm\\Psr7_Server\\": "tests/"
                     }
                 }
             }
